@@ -22,8 +22,9 @@ export default function Converter() {
       setStatus("error");
       return;
     }
-    if (!f.type.startsWith("video/mp4") && !f.name.toLowerCase().endsWith(".mp4")) {
-      setErrorMsg("Please upload an MP4 file.");
+    const isM4a = f.type === "audio/mp4" || f.type === "audio/x-m4a" || f.name.toLowerCase().endsWith(".m4a");
+    if (!isM4a) {
+      setErrorMsg("Please upload an M4A file.");
       setStatus("error");
       return;
     }
@@ -62,8 +63,8 @@ export default function Converter() {
       const ffmpeg = ffmpegRef.current;
       setStatus("converting");
 
-      await ffmpeg.writeFile("input.mp4", await fetchFile(file));
-      await ffmpeg.exec(["-i", "input.mp4", "-vn", "-acodec", "libmp3lame", "-q:a", "2", "output.mp3"]);
+      await ffmpeg.writeFile("input.m4a", await fetchFile(file));
+      await ffmpeg.exec(["-i", "input.m4a", "-acodec", "libmp3lame", "-q:a", "2", "output.mp3"]);
       const data = await ffmpeg.readFile("output.mp3");
       // @ts-ignore - FFmpeg returns Uint8Array which is valid BlobPart
       const blob = new Blob([data], { type: "audio/mpeg" });
@@ -86,7 +87,7 @@ export default function Converter() {
     setOutputUrl(null);
   };
 
-  const outputName = file ? file.name.replace(/\.mp4$/i, ".mp3") : "output.mp3";
+  const outputName = file ? file.name.replace(/\.m4a$/i, ".mp3") : "output.mp3";
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background p-4">
@@ -97,10 +98,10 @@ export default function Converter() {
             Client-side · No uploads
           </div>
           <h1 className="text-4xl font-bold tracking-tight text-foreground">
-            MP4 → MP3
+            M4A → MP3
           </h1>
           <p className="text-muted-foreground">
-            Convert video to audio instantly in your browser. Max 100 MB.
+            Convert M4A audio to MP3 instantly in your browser. Max 100 MB.
           </p>
         </div>
 
@@ -115,7 +116,7 @@ export default function Converter() {
           <input
             ref={inputRef}
             type="file"
-            accept="video/mp4,.mp4"
+            accept="audio/mp4,audio/x-m4a,.m4a"
             className="hidden"
             onChange={(e) => e.target.files?.[0] && handleFile(e.target.files[0])}
           />
@@ -123,7 +124,7 @@ export default function Converter() {
           {!file ? (
             <div className="flex flex-col items-center gap-3 text-muted-foreground">
               <Upload className="h-10 w-10 text-primary/60" />
-              <span className="text-sm">Drop an MP4 here or click to browse</span>
+              <span className="text-sm">Drop an M4A here or click to browse</span>
             </div>
           ) : (
             <div className="flex items-center justify-between gap-3">
