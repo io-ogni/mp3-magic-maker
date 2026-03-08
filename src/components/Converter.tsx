@@ -49,22 +49,31 @@ export default function Converter() {
 
       if (!ffmpegRef.current) {
         const ffmpeg = new FFmpeg();
+        ffmpeg.on("log", ({ message }) => {
+          console.log("[ffmpeg]", message);
+        });
         ffmpeg.on("progress", ({ progress: p }) => {
+          console.log("[ffmpeg progress]", p);
           setProgress(Math.round(Math.min(p * 100, 100)));
         });
+        console.log("Loading FFmpeg core...");
         const baseURL = "https://unpkg.com/@ffmpeg/core@0.12.6/dist/umd";
-        await ffmpeg.load({
-          coreURL: await toBlobURL(`${baseURL}/ffmpeg-core.js`, "text/javascript"),
-          wasmURL: await toBlobURL(`${baseURL}/ffmpeg-core.wasm`, "application/wasm"),
-        });
+        const coreURL = await toBlobURL(`${baseURL}/ffmpeg-core.js`, "text/javascript");
+        const wasmURL = await toBlobURL(`${baseURL}/ffmpeg-core.wasm`, "application/wasm");
+        console.log("Blob URLs created, loading FFmpeg...");
+        await ffmpeg.load({ coreURL, wasmURL });
+        console.log("FFmpeg loaded successfully");
         ffmpegRef.current = ffmpeg;
       }
 
       const ffmpeg = ffmpegRef.current;
       setStatus("converting");
 
+      console.log("Writing file to FFmpeg FS...");
       await ffmpeg.writeFile("input.m4a", await fetchFile(file));
+      console.log("Starting conversion...");
       await ffmpeg.exec(["-i", "input.m4a", "-acodec", "libmp3lame", "-q:a", "2", "output.mp3"]);
+      console.log("Conversion complete, reading output...");
       const data = await ffmpeg.readFile("output.mp3");
       // @ts-ignore - FFmpeg returns Uint8Array which is valid BlobPart
       const blob = new Blob([data], { type: "audio/mpeg" });
@@ -72,8 +81,8 @@ export default function Converter() {
       setOutputUrl(url);
       setStatus("done");
     } catch (err) {
-      console.error(err);
-      setErrorMsg("Conversion failed. Try a different file.");
+      console.error("Conversion error:", err);
+      setErrorMsg(`Conversion failed: ${err instanceof Error ? err.message : "Unknown error"}`);
       setStatus("error");
     }
   };
