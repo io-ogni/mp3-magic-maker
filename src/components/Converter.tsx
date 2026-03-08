@@ -59,11 +59,11 @@ export default function Converter() {
           setProgress(Math.round(Math.min(p * 100, 100)));
         });
         console.log("Loading FFmpeg core...");
-        const baseURL = "https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/umd";
-        const coreURL = await toBlobURL(`${baseURL}/ffmpeg-core.js`, "text/javascript");
-        const wasmURL = await toBlobURL(`${baseURL}/ffmpeg-core.wasm`, "application/wasm");
-        console.log("Blob URLs created, loading FFmpeg...");
-        await ffmpeg.load({ coreURL, wasmURL });
+        console.log("Using bundled FFmpeg core...");
+        await ffmpeg.load({
+          coreURL,
+          wasmURL,
+        });
         console.log("FFmpeg loaded successfully");
         ffmpegRef.current = ffmpeg;
       }
