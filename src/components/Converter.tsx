@@ -65,7 +65,7 @@ export default function Converter() {
       await ffmpeg.writeFile("input.mp4", await fetchFile(file));
       await ffmpeg.exec(["-i", "input.mp4", "-vn", "-acodec", "libmp3lame", "-q:a", "2", "output.mp3"]);
       const data = await ffmpeg.readFile("output.mp3");
-      const blob = new Blob([data], { type: "audio/mpeg" });
+      const blob = new Blob([data as Uint8Array], { type: "audio/mpeg" });
       const url = URL.createObjectURL(blob);
       setOutputUrl(url);
       setStatus("done");
