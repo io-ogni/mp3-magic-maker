@@ -22,8 +22,9 @@ export default function Converter() {
       setStatus("error");
       return;
     }
-    if (!f.type.startsWith("video/mp4") && !f.name.toLowerCase().endsWith(".mp4")) {
-      setErrorMsg("Please upload an MP4 file.");
+    const isM4a = f.type === "audio/mp4" || f.type === "audio/x-m4a" || f.name.toLowerCase().endsWith(".m4a");
+    if (!isM4a) {
+      setErrorMsg("Please upload an M4A file.");
       setStatus("error");
       return;
     }
