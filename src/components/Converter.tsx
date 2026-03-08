@@ -82,8 +82,9 @@ export default function Converter() {
       setOutputUrl(url);
       setStatus("done");
     } catch (err) {
+      const details = err instanceof Error ? `${err.name}: ${err.message}` : JSON.stringify(err);
       console.error("Conversion error:", err);
-      setErrorMsg(`Conversion failed: ${err instanceof Error ? err.message : "Unknown error"}`);
+      setErrorMsg(`Conversion failed: ${details || "Unknown error"}`);
       setStatus("error");
     }
   };
