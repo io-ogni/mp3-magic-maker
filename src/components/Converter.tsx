@@ -57,7 +57,7 @@ export default function Converter() {
           setProgress(Math.round(Math.min(p * 100, 100)));
         });
         console.log("Loading FFmpeg core...");
-        const baseURL = "https://unpkg.com/@ffmpeg/core@0.12.6/dist/umd";
+        const baseURL = "https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/umd";
         const coreURL = await toBlobURL(`${baseURL}/ffmpeg-core.js`, "text/javascript");
         const wasmURL = await toBlobURL(`${baseURL}/ffmpeg-core.wasm`, "application/wasm");
         const workerURL = await toBlobURL(`${baseURL}/ffmpeg-core.worker.js`, "text/javascript");
