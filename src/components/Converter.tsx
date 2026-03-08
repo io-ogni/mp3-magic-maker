@@ -98,10 +98,10 @@ export default function Converter() {
             Client-side · No uploads
           </div>
           <h1 className="text-4xl font-bold tracking-tight text-foreground">
-            MP4 → MP3
+            M4A → MP3
           </h1>
           <p className="text-muted-foreground">
-            Convert video to audio instantly in your browser. Max 100 MB.
+            Convert M4A audio to MP3 instantly in your browser. Max 100 MB.
           </p>
         </div>
 
