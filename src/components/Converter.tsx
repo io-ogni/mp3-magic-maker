@@ -87,7 +87,7 @@ export default function Converter() {
     setOutputUrl(null);
   };
 
-  const outputName = file ? file.name.replace(/\.mp4$/i, ".mp3") : "output.mp3";
+  const outputName = file ? file.name.replace(/\.m4a$/i, ".mp3") : "output.mp3";
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background p-4">
