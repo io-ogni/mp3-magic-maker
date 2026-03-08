@@ -124,7 +124,7 @@ export default function Converter() {
           {!file ? (
             <div className="flex flex-col items-center gap-3 text-muted-foreground">
               <Upload className="h-10 w-10 text-primary/60" />
-              <span className="text-sm">Drop an MP4 here or click to browse</span>
+              <span className="text-sm">Drop an M4A here or click to browse</span>
             </div>
           ) : (
             <div className="flex items-center justify-between gap-3">
