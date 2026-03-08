@@ -60,8 +60,9 @@ export default function Converter() {
         const baseURL = "https://unpkg.com/@ffmpeg/core@0.12.6/dist/umd";
         const coreURL = await toBlobURL(`${baseURL}/ffmpeg-core.js`, "text/javascript");
         const wasmURL = await toBlobURL(`${baseURL}/ffmpeg-core.wasm`, "application/wasm");
+        const workerURL = await toBlobURL(`${baseURL}/ffmpeg-core.worker.js`, "text/javascript");
         console.log("Blob URLs created, loading FFmpeg...");
-        await ffmpeg.load({ coreURL, wasmURL });
+        await ffmpeg.load({ coreURL, wasmURL, workerURL });
         console.log("FFmpeg loaded successfully");
         ffmpegRef.current = ffmpeg;
       }
@@ -81,8 +82,9 @@ export default function Converter() {
       setOutputUrl(url);
       setStatus("done");
     } catch (err) {
+      const details = err instanceof Error ? `${err.name}: ${err.message}` : JSON.stringify(err);
       console.error("Conversion error:", err);
-      setErrorMsg(`Conversion failed: ${err instanceof Error ? err.message : "Unknown error"}`);
+      setErrorMsg(`Conversion failed: ${details || "Unknown error"}`);
       setStatus("error");
     }
   };
