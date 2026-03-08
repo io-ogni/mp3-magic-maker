@@ -63,8 +63,8 @@ export default function Converter() {
       const ffmpeg = ffmpegRef.current;
       setStatus("converting");
 
-      await ffmpeg.writeFile("input.mp4", await fetchFile(file));
-      await ffmpeg.exec(["-i", "input.mp4", "-vn", "-acodec", "libmp3lame", "-q:a", "2", "output.mp3"]);
+      await ffmpeg.writeFile("input.m4a", await fetchFile(file));
+      await ffmpeg.exec(["-i", "input.m4a", "-acodec", "libmp3lame", "-q:a", "2", "output.mp3"]);
       const data = await ffmpeg.readFile("output.mp3");
       // @ts-ignore - FFmpeg returns Uint8Array which is valid BlobPart
       const blob = new Blob([data], { type: "audio/mpeg" });
