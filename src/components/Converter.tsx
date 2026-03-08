@@ -116,7 +116,7 @@ export default function Converter() {
           <input
             ref={inputRef}
             type="file"
-            accept="video/mp4,.mp4"
+            accept="audio/mp4,audio/x-m4a,.m4a"
             className="hidden"
             onChange={(e) => e.target.files?.[0] && handleFile(e.target.files[0])}
           />
