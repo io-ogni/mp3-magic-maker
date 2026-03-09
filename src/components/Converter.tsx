@@ -153,6 +153,7 @@ export default function Converter() {
                 </div>
               </DialogContent>
             </Dialog>
+            </div>
           </div>
           <h1 className="text-4xl font-bold tracking-tight text-foreground">
             M4A → MP3
