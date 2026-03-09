@@ -116,7 +116,7 @@ export default function Converter() {
             <div className="flex-1 flex justify-end">
               <Dialog>
                 <DialogTrigger asChild>
-                  <button className="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary px-3 py-1.5 text-xs font-medium text-muted-foreground hover:text-primary hover:border-primary/50 hover:bg-secondary/80 transition-all cursor-pointer shadow-sm">
+                  <button className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 text-primary px-3 py-1.5 text-xs font-medium hover:bg-primary/20 transition-all cursor-pointer">
                     <ShieldCheck className="h-3.5 w-3.5" />
                     Privacy
                   </button>
