@@ -107,17 +107,20 @@ export default function Converter() {
     <div className="flex min-h-screen items-center justify-center bg-background p-4">
       <div className="w-full max-w-lg space-y-8">
         <div className="text-center space-y-2">
-          <div className="flex items-center justify-center gap-2">
+          <div className="flex items-center justify-between">
+            <div className="flex-1" />
             <div className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary px-4 py-1.5 text-sm text-muted-foreground">
               <Music className="h-4 w-4 text-primary" />
               Client-side · No uploads
             </div>
-            <Dialog>
-              <DialogTrigger asChild>
-                <button className="inline-flex items-center justify-center rounded-full border border-border bg-secondary p-1.5 text-muted-foreground hover:text-primary hover:border-primary/50 transition-colors">
-                  <ShieldCheck className="h-4 w-4" />
-                </button>
-              </DialogTrigger>
+            <div className="flex-1 flex justify-end">
+              <Dialog>
+                <DialogTrigger asChild>
+                  <button className="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary px-3 py-1.5 text-xs font-medium text-muted-foreground hover:text-primary hover:border-primary/50 hover:bg-secondary/80 transition-all cursor-pointer shadow-sm">
+                    <ShieldCheck className="h-3.5 w-3.5" />
+                    Privacy
+                  </button>
+                </DialogTrigger>
               <DialogContent className="sm:max-w-md">
                 <DialogHeader>
                   <DialogTitle className="flex items-center gap-2">
