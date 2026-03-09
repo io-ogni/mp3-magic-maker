@@ -211,13 +211,18 @@ export default function Converter() {
         )}
 
         {status === "done" && outputUrl && (
-          <div className="space-y-4">
+          <div className="space-y-3">
             <audio controls src={outputUrl} className="w-full rounded-lg" />
-            <Button asChild className="w-full" size="lg">
-              <a href={outputUrl} download={outputName}>
-                <Download className="mr-2 h-4 w-4" /> Download MP3
-              </a>
-            </Button>
+            <div className="flex gap-3">
+              <Button asChild className="flex-1" size="lg">
+                <a href={outputUrl} download={outputName}>
+                  <Download className="mr-2 h-4 w-4" /> Download MP3
+                </a>
+              </Button>
+              <Button variant="outline" size="lg" onClick={() => window.location.reload()}>
+                <RefreshCw className="mr-2 h-4 w-4" /> New file
+              </Button>
+            </div>
           </div>
         )}
 
