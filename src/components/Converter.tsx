@@ -3,9 +3,11 @@ import { FFmpeg } from "@ffmpeg/ffmpeg";
 import { fetchFile } from "@ffmpeg/util";
 import coreURL from "@ffmpeg/core?url";
 import wasmURL from "@ffmpeg/core/wasm?url";
-import { Upload, Music, Loader2, Download, X } from "lucide-react";
+import { Upload, Music, Loader2, Download, X, ShieldCheck, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 
 const MAX_SIZE = 100 * 1024 * 1024; // 100MB
 
@@ -105,9 +107,49 @@ export default function Converter() {
     <div className="flex min-h-screen items-center justify-center bg-background p-4">
       <div className="w-full max-w-lg space-y-8">
         <div className="text-center space-y-2">
-          <div className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary px-4 py-1.5 text-sm text-muted-foreground">
-            <Music className="h-4 w-4 text-primary" />
-            Client-side · No uploads
+          <div className="flex items-center justify-center gap-2">
+            <div className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary px-4 py-1.5 text-sm text-muted-foreground">
+              <Music className="h-4 w-4 text-primary" />
+              Client-side · No uploads
+            </div>
+            <Dialog>
+              <DialogTrigger asChild>
+                <button className="inline-flex items-center justify-center rounded-full border border-border bg-secondary p-1.5 text-muted-foreground hover:text-primary hover:border-primary/50 transition-colors">
+                  <ShieldCheck className="h-4 w-4" />
+                </button>
+              </DialogTrigger>
+              <DialogContent className="sm:max-w-md">
+                <DialogHeader>
+                  <DialogTitle className="flex items-center gap-2">
+                    <ShieldCheck className="h-5 w-5 text-primary" />
+                    Your file stays with you
+                  </DialogTitle>
+                </DialogHeader>
+                <div className="space-y-4">
+                  <ul className="space-y-2 text-sm text-muted-foreground">
+                    <li className="flex items-start gap-2"><span className="text-primary mt-0.5">✓</span> Your file never leaves your device</li>
+                    <li className="flex items-start gap-2"><span className="text-primary mt-0.5">✓</span> Conversion runs entirely in your browser using FFmpeg (industry-standard audio engine)</li>
+                    <li className="flex items-start gap-2"><span className="text-primary mt-0.5">✓</span> No upload, no server, no cookies, no tracking</li>
+                    <li className="flex items-start gap-2"><span className="text-primary mt-0.5">✓</span> When you close the tab, everything is gone</li>
+                  </ul>
+                  <Collapsible>
+                    <CollapsibleTrigger className="flex items-center gap-1 text-sm font-medium text-foreground hover:text-primary transition-colors group">
+                      <ChevronDown className="h-4 w-4 transition-transform group-data-[state=open]:rotate-180" />
+                      Technical details
+                    </CollapsibleTrigger>
+                    <CollapsibleContent className="pt-2">
+                      <ul className="space-y-1.5 text-sm text-muted-foreground pl-5">
+                        <li>FFmpeg compiled to WebAssembly, runs in browser sandbox</li>
+                        <li>Files processed in RAM-only virtual filesystem</li>
+                        <li>MP3 encoding via LAME encoder (VBR ~190 kbps)</li>
+                        <li>Zero network requests for audio data</li>
+                        <li>All MP3 patents expired 2017 — fully license-free</li>
+                      </ul>
+                    </CollapsibleContent>
+                  </Collapsible>
+                </div>
+              </DialogContent>
+            </Dialog>
           </div>
           <h1 className="text-4xl font-bold tracking-tight text-foreground">
             M4A → MP3
