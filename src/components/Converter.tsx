@@ -3,7 +3,7 @@ import { FFmpeg } from "@ffmpeg/ffmpeg";
 import { fetchFile } from "@ffmpeg/util";
 import coreURL from "@ffmpeg/core?url";
 import wasmURL from "@ffmpeg/core/wasm?url";
-import { Upload, Music, Loader2, Download, X, ShieldCheck, ChevronDown } from "lucide-react";
+import { Upload, Music, Loader2, Download, X, ShieldCheck, ChevronDown, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -116,7 +116,7 @@ export default function Converter() {
             <div className="flex-1 flex justify-end">
               <Dialog>
                 <DialogTrigger asChild>
-                  <button className="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary px-3 py-1.5 text-xs font-medium text-muted-foreground hover:text-primary hover:border-primary/50 hover:bg-secondary/80 transition-all cursor-pointer shadow-sm">
+                  <button className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 text-primary px-3 py-1.5 text-xs font-medium hover:bg-primary/20 transition-all cursor-pointer">
                     <ShieldCheck className="h-3.5 w-3.5" />
                     Privacy
                   </button>
@@ -211,13 +211,18 @@ export default function Converter() {
         )}
 
         {status === "done" && outputUrl && (
-          <div className="space-y-4">
+          <div className="space-y-3">
             <audio controls src={outputUrl} className="w-full rounded-lg" />
-            <Button asChild className="w-full" size="lg">
-              <a href={outputUrl} download={outputName}>
-                <Download className="mr-2 h-4 w-4" /> Download MP3
-              </a>
-            </Button>
+            <div className="flex gap-3">
+              <Button asChild className="flex-1" size="lg">
+                <a href={outputUrl} download={outputName}>
+                  <Download className="mr-2 h-4 w-4" /> Download MP3
+                </a>
+              </Button>
+              <Button variant="outline" size="lg" onClick={() => window.location.reload()}>
+                <RefreshCw className="mr-2 h-4 w-4" /> New file
+              </Button>
+            </div>
           </div>
         )}
 
