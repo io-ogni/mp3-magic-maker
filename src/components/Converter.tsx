@@ -243,29 +243,29 @@ export default function Converter() {
               <DialogHeader>
                 <DialogTitle>Open Source Software</DialogTitle>
               </DialogHeader>
-              <div className="space-y-3 text-sm text-muted-foreground leading-relaxed">
-                <p>
+              <ul className="list-disc pl-5 space-y-2 text-sm text-muted-foreground leading-relaxed">
+                <li>
                   This application uses{" "}
                   <a href="https://ffmpeg.org" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">FFmpeg</a>,
                   a multimedia processing framework licensed under the GNU Lesser General Public License (LGPL) v2.1.
-                </p>
-                <p>FFmpeg is executed in the browser via WebAssembly using ffmpeg.wasm.</p>
-                <p>
+                </li>
+                <li>FFmpeg is executed in the browser via WebAssembly using ffmpeg.wasm.</li>
+                <li>
                   Source code for FFmpeg is available at:{" "}
                   <a href="https://github.com/FFmpeg/FFmpeg" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">github.com/FFmpeg/FFmpeg</a>
-                </p>
-                <p>
+                </li>
+                <li>
                   This application also uses{" "}
                   <a href="https://github.com/ffmpegwasm/ffmpeg.wasm" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">ffmpeg.wasm</a>,
                   which is licensed under the MIT License.
-                </p>
-                <p>
+                </li>
+                <li>
                   MP3 encoding is performed using the{" "}
                   <a href="https://lame.sourceforge.io/" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">LAME encoder</a>,
                   which is distributed under the LGPL.
-                </p>
-                <p>Your audio files are processed entirely within your browser. No audio files are uploaded or transmitted to any server.</p>
-              </div>
+                </li>
+                <li>Your audio files are processed entirely within your browser. No audio files are uploaded or transmitted to any server.</li>
+              </ul>
             </DialogContent>
           </Dialog>
         </div>
