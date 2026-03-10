@@ -232,6 +232,43 @@ export default function Converter() {
             Convert to MP3
           </Button>
         )}
+        <div className="text-center pt-4">
+          <Dialog>
+            <DialogTrigger asChild>
+              <button className="text-xs text-muted-foreground/60 hover:text-muted-foreground transition-colors underline-offset-2 hover:underline cursor-pointer">
+                Open Source Licenses
+              </button>
+            </DialogTrigger>
+            <DialogContent className="sm:max-w-lg">
+              <DialogHeader>
+                <DialogTitle>Open Source Software</DialogTitle>
+              </DialogHeader>
+              <div className="space-y-3 text-sm text-muted-foreground leading-relaxed">
+                <p>
+                  This application uses{" "}
+                  <a href="https://ffmpeg.org" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">FFmpeg</a>,
+                  a multimedia processing framework licensed under the GNU Lesser General Public License (LGPL) v2.1.
+                </p>
+                <p>FFmpeg is executed in the browser via WebAssembly using ffmpeg.wasm.</p>
+                <p>
+                  Source code for FFmpeg is available at:{" "}
+                  <a href="https://github.com/FFmpeg/FFmpeg" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">github.com/FFmpeg/FFmpeg</a>
+                </p>
+                <p>
+                  This application also uses{" "}
+                  <a href="https://github.com/ffmpegwasm/ffmpeg.wasm" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">ffmpeg.wasm</a>,
+                  which is licensed under the MIT License.
+                </p>
+                <p>
+                  MP3 encoding is performed using the{" "}
+                  <a href="https://lame.sourceforge.io/" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">LAME encoder</a>,
+                  which is distributed under the LGPL.
+                </p>
+                <p>Your audio files are processed entirely within your browser. No audio files are uploaded or transmitted to any server.</p>
+              </div>
+            </DialogContent>
+          </Dialog>
+        </div>
       </div>
     </div>
   );
