@@ -232,7 +232,25 @@ export default function Converter() {
             Convert to MP3
           </Button>
         )}
-        <div className="text-center pt-4">
+        <div className="flex items-center justify-center gap-3 pt-4 text-xs text-muted-foreground/60">
+          <a
+            href="https://ioana-ognibeni.eu/impressum/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-muted-foreground transition-colors underline-offset-2 hover:underline"
+          >
+            Impressum
+          </a>
+          <span aria-hidden="true">·</span>
+          <a
+            href="https://ioana-ognibeni.eu/privacy-policy/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-muted-foreground transition-colors underline-offset-2 hover:underline"
+          >
+            Privacy Policy
+          </a>
+          <span aria-hidden="true">·</span>
           <Dialog>
             <DialogTrigger asChild>
               <button className="text-xs text-muted-foreground/60 hover:text-muted-foreground transition-colors underline-offset-2 hover:underline cursor-pointer">
