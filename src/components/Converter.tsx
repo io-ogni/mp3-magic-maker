@@ -287,6 +287,14 @@ export default function Converter() {
             </DialogContent>
           </Dialog>
         </div>
+        <p className="pt-3 text-center text-xs text-muted-foreground/50">
+          Made by{" "}
+          <a href="https://ioana-ognibeni.eu" target="_blank" rel="noopener noreferrer" className="hover:text-muted-foreground underline-offset-2 hover:underline">Ioana Ognibeni</a>
+          {" "}with{" "}
+          <a href="https://claude.com/claude-code" target="_blank" rel="noopener noreferrer" className="hover:text-muted-foreground underline-offset-2 hover:underline">Claude</a>
+          {" "}&amp;{" "}
+          <a href="https://lovable.dev" target="_blank" rel="noopener noreferrer" className="hover:text-muted-foreground underline-offset-2 hover:underline">Lovable</a>
+        </p>
       </div>
     </div>
   );
