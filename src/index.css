@@ -8,44 +8,69 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    --background: 220 20% 4%;
+    --background: 0 0% 100%;
+    --foreground: 220 20% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 15%;
+
+    --primary: 160 84% 34%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 160 30% 95%;
+    --secondary-foreground: 220 20% 20%;
+
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 10% 42%;
+
+    --accent: 160 40% 94%;
+    --accent-foreground: 160 84% 24%;
+
+    --destructive: 0 72% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 13% 90%;
+    --input: 220 13% 90%;
+    --ring: 160 84% 34%;
+
+    --radius: 0.75rem;
+
+    --gradient-primary: linear-gradient(135deg, hsl(160 84% 40%), hsl(180 70% 42%));
+    --gradient-accent: linear-gradient(135deg, hsl(160 60% 45%), hsl(190 70% 45%));
+    --shadow-glow: 0 10px 30px -12px hsl(160 84% 34% / 0.25);
+  }
+
+  .dark {
+    --background: 220 20% 6%;
     --foreground: 210 20% 92%;
 
-    --card: 220 18% 8%;
+    --card: 220 18% 9%;
     --card-foreground: 210 20% 92%;
 
-    --popover: 220 18% 8%;
+    --popover: 220 18% 9%;
     --popover-foreground: 210 20% 92%;
 
     --primary: 160 84% 50%;
-    --primary-foreground: 220 20% 4%;
+    --primary-foreground: 220 20% 6%;
 
     --secondary: 220 16% 14%;
     --secondary-foreground: 210 20% 85%;
 
     --muted: 220 14% 12%;
-    --muted-foreground: 215 12% 50%;
+    --muted-foreground: 215 12% 55%;
 
-    --accent: 280 70% 60%;
-    --accent-foreground: 210 20% 92%;
+    --accent: 220 16% 16%;
+    --accent-foreground: 160 84% 55%;
 
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
 
     --border: 220 14% 16%;
     --input: 220 14% 16%;
     --ring: 160 84% 50%;
-
-    --radius: 0.75rem;
-
-    --gradient-primary: linear-gradient(135deg, hsl(160 84% 50%), hsl(180 70% 45%));
-    --gradient-accent: linear-gradient(135deg, hsl(280 70% 60%), hsl(320 70% 55%));
-    --shadow-glow: 0 0 40px -10px hsl(160 84% 50% / 0.3);
-  }
-
-  .dark {
-    --background: 220 20% 4%;
-    --foreground: 210 20% 92%;
   }
 }
 
