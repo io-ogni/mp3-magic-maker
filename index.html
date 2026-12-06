@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>M4A to MP3 Converter</title>
+    <title>M4A to MP3 Converter — Free, Private, No Upload</title>
     <meta name="description" content="Convert M4A audio to MP3 instantly in your browser. No uploads, fully private, max 100 MB." />
     <meta name="author" content="Ioana Ognibeni" />
 
@@ -16,10 +16,45 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+      <link rel="canonical" href="https://m4a-converter.ioana-ognibeni.eu/" />
+    <meta property="og:url" content="https://m4a-converter.ioana-ognibeni.eu/" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "M4A to MP3 Converter",
+      "url": "https://m4a-converter.ioana-ognibeni.eu/",
+      "description": "Convert M4A audio to MP3 entirely in your browser with FFmpeg. No uploads, no server, no tracking.",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any (browser-based)",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+      "author": { "@type": "Person", "name": "Ioana Ognibeni", "url": "https://ioana-ognibeni.eu" }
+    }
+    </script>
   </head>
 
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Pre-render content: visible until React mounts and replaces #root. Mirrors the in-app copy; keep in sync. -->
+      <main style="max-width:44rem;margin:0 auto;padding:4rem 1.5rem;font-family:system-ui,-apple-system,sans-serif;line-height:1.6;color:inherit">
+        <h1>M4A to MP3 Converter</h1>
+        <p>Convert M4A audio to MP3 instantly in your browser. Max 100 MB.</p>
+        <h2>Your file never leaves your device</h2>
+        <ul>
+          <li>Conversion runs entirely in your browser using FFmpeg (industry-standard audio engine).</li>
+          <li>No upload, no server, no cookies, no tracking.</li>
+          <li>When you close the tab, everything is gone.</li>
+        </ul>
+        <h2>How it works</h2>
+        <ul>
+          <li>FFmpeg compiled to WebAssembly, runs in the browser sandbox.</li>
+          <li>Files processed in a RAM-only virtual filesystem.</li>
+          <li>MP3 encoding via the LAME encoder (VBR ~190 kbps).</li>
+          <li>Zero network requests for audio data.</li>
+        </ul>
+        <p>Built by <a href="https://ioana-ognibeni.eu/">Ioana Ognibeni</a>.</p>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
