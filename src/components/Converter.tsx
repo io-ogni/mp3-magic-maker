@@ -265,7 +265,7 @@ export default function Converter() {
                 <li>
                   This application uses{" "}
                   <a href="https://ffmpeg.org" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">FFmpeg</a>,
-                  a multimedia processing framework licensed under the GNU Lesser General Public License (LGPL) v2.1.
+                  a multimedia processing framework. The FFmpeg build bundled here (@ffmpeg/core) is licensed under the GNU General Public License (GPL) v2 or later.
                 </li>
                 <li>FFmpeg is executed in the browser via WebAssembly using ffmpeg.wasm.</li>
                 <li>
@@ -281,6 +281,10 @@ export default function Converter() {
                   MP3 encoding is performed using the{" "}
                   <a href="https://lame.sourceforge.io/" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">LAME encoder</a>,
                   which is distributed under the LGPL.
+                </li>
+                <li>
+                  This app itself is free software under the GNU GPL v3 (or later). Source code:{" "}
+                  <a href="https://github.com/io-ogni/mp3-magic-maker" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">github.com/io-ogni/mp3-magic-maker</a>
                 </li>
                 <li>Your audio files are processed entirely within your browser. No audio files are uploaded or transmitted to any server.</li>
               </ul>
